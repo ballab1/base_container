@@ -29,14 +29,14 @@ for dir in "${fixup_dirs[@]}"; do
     [ -z "${dir:-}" ] && continue
     for ex in "${exceptions[@]}"; do
         if [ "$dir" = "$ex" ]; then
-            term.elog "setting of '$dir' not permitted. Ignoring" 'yellow'
+            term::elog "setting of '$dir' not permitted. Ignoring" 'yellow'
             continue 2
         fi
     done
-    crf.fixupDirectory "$dir"
+    crf::fixupDirectory "$dir"
 done
 
-# make sure we can read/write everythin on /var/log
+# make sure we can read/write everything on /var/log
 declare x
 for x in $(find /var/log -type d); do
     chmod 777 "$x"
@@ -44,4 +44,3 @@ done
 for x in $(find /var/log -type f); do
     chmod a+rw "$x"
 done
-
